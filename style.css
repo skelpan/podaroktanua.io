@@ -1,0 +1,624 @@
+/* Основные стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Контейнеры секций */
+.section {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Стили для главного экрана */
+#cover {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.title {
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    position: relative;
+    z-index: 10;
+}
+
+.name {
+    color: #ffeb3b;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 235, 59, 0.8);
+}
+
+.btn {
+    padding: 15px 35px;
+    background: linear-gradient(45deg, #ff4081, #7c4dff);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(45deg, #ff80ab, #b388ff);
+}
+
+/* Анимация плавающих молекул */
+.floating-molecules {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.molecule {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    animation: float 8s ease-in-out infinite;
+}
+
+.molecule::before, .molecule::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(173, 216, 230, 0.6);
+}
+
+.molecule::before {
+    top: -15px;
+    left: -15px;
+}
+
+.molecule::after {
+    bottom: -15px;
+    right: -15px;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(15deg);
+    }
+}
+
+/* Анимация ДНК */
+.dna-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    opacity: 0.7;
+}
+
+.dna-strand {
+    position: relative;
+    width: 40px;
+    height: 200px;
+    animation: rotateDna 15s linear infinite;
+}
+
+.nucleotide {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #e91e63;
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(233, 30, 99, 0.8);
+}
+
+.nucleotide:nth-child(1) { top: 0; background: #e91e63; }
+.nucleotide:nth-child(2) { top: 28px; background: #9c27b0; }
+.nucleotide:nth-child(3) { top: 56px; background: #673ab7; }
+.nucleotide:nth-child(4) { top: 84px; background: #3f51b5; }
+.nucleotide:nth-child(5) { top: 112px; background: #2196f3; }
+.nucleotide:nth-child(6) { top: 140px; background: #03a9f4; }
+.nucleotide:nth-child(7) { top: 168px; background: #00bcd4; }
+.nucleotide:nth-child(8) { top: 196px; background: #009688; }
+
+.nucleotide::before {
+    content: '';
+    position: absolute;
+    width: 3px;
+    height: 28px;
+    background: linear-gradient(to bottom, transparent, #e91e63, transparent);
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes rotateDna {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Лабораторное оборудование */
+.lab-equipment {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.flask {
+    position: absolute;
+    bottom: 10%;
+    width: 60px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50% 50% 30% 30%;
+    border: 3px solid #3f51b5;
+    box-shadow: 0 0 15px rgba(63, 81, 181, 0.7);
+}
+
+.flask::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #3f51b5;
+    border-radius: 50%;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.microscope {
+    position: absolute;
+    bottom: 10%;
+    width: 80px;
+    height: 70px;
+}
+
+.microscope::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #3f51b5;
+    border-radius: 50%;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 15px rgba(63, 81, 181, 0.7);
+}
+
+.microscope::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #3f51b5;
+    border-radius: 10px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Стили для экрана поздравления */
+#congrats {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.content-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-container {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+}
+
+.congrats-text {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.photo-placeholder {
+    margin: 20px 0;
+}
+
+.photo-frame {
+    width: 280px;
+    height: 280px;
+    border: 5px solid #ff4081;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.photo-frame:hover {
+    transform: scale(1.05);
+    border-color: #ff80ab;
+}
+
+.chemical-formula {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.subscript {
+    font-size: 1.5rem;
+    vertical-align: sub;
+}
+
+.formula-name {
+    font-size: 1rem;
+    color: #ffeb3b;
+    text-align: center;
+    max-width: 200px;
+}
+
+.animation-container {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+.periodic-table {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.element-box {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.element-box:hover {
+    transform: scale(1.1);
+}
+
+.element-symbol {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.element-name {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.element-number {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.reaction-animation {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.reaction-formula {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.reaction-name {
+    font-size: 1rem;
+    color: #ffeb3b;
+}
+
+/* Стили для финального экрана */
+#final {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.final-title {
+    font-size: 2.5rem;
+    color: #ffeb3b;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.final-text {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.cells-animation {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.cell {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(33, 150, 243, 0.7);
+    animation: pulse 4s infinite ease-in-out;
+    box-shadow: 0 0 15px rgba(33, 150, 243, 0.7);
+}
+
+.cell::before {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: rgba(0, 188, 212, 0.7);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 1;
+    }
+}
+
+.secret-message {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: #ffeb3b;
+    font-size: 1.1rem;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 500px;
+}
+
+.secret-message.show {
+    opacity: 1;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.2rem;
+    }
+    
+    .content-container {
+        flex-direction: column;
+    }
+    
+    .text-container, .animation-container {
+        max-width: 100%;
+    }
+    
+    .congrats-text {
+        font-size: 1.2rem;
+    }
+    
+    .dna-container {
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+    
+    .lab-equipment {
+        display: none;
+    }
+    
+    .final-title {
+        font-size: 2rem;
+    }
+    
+    .final-text {
+        font-size: 1.2rem;
+    }
+    
+    .photo-frame {
+        width: 220px;
+        height: 220px;
+    }
+    
+    .chemical-formula {
+        font-size: 2rem;
+    }
+    
+    .periodic-table {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .element-box {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+    
+    .congrats-text {
+        font-size: 1rem;
+        padding: 15px;
+    }
+    
+    .photo-frame {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .chemical-formula {
+        font-size: 1.5rem;
+    }
+    
+    .final-title {
+        font-size: 1.7rem;
+    }
+    
+    .final-text {
+        font-size: 1rem;
+    }
+    
+    .cell {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .cell::before {
+        width: 15px;
+        height: 15px;
+    }
+    
+    .periodic-table {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .element-box {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .element-symbol {
+        font-size: 1.8rem;
+    }
+    
+    .element-name {
+        font-size: 0.7rem;
+    }
+}
+
+/* Анимация загрузки страницы */
+body.loaded .molecule,
+body.loaded .nucleotide,
+body.loaded .flask,
+body.loaded .microscope {
+    animation-play-state: running;
+}
+
+.molecule,
+.nucleotide,
+.flask,
+.microscope {
+    animation-play-state: paused;
+}
+.photo-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+}
+
+.photo-frame {
+    border: 5px solid #69f0ae;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    max-width: 300px; /* чтобы не было слишком огромным */
+}
+
+.photo-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}

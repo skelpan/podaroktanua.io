@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Таня! 🧪🌿</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Главный экран -->
+    <section id="cover" class="section active">
+        <div class="floating-molecules">
+            <div class="molecule" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+            <div class="molecule" style="top: 70%; left: 80%; animation-delay: 1s;"></div>
+            <div class="molecule" style="top: 40%; left: 65%; animation-delay: 2s;"></div>
+            <div class="molecule" style="top: 60%; left: 25%; animation-delay: 1.5s;"></div>
+        </div>
+        
+        <div class="dna-container">
+            <div class="dna-strand">
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+                <div class="nucleotide"></div>
+            </div>
+        </div>
+        
+        <h1 class="title">С Днём рождения, <span class="name">Таня</span>!</h1>
+        <button id="open-btn" class="btn">Открыть поздравление</button>
+        
+        <div class="lab-equipment">
+            <div class="flask" style="left: 10%;"></div>
+            <div class="microscope" style="right: 15%;"></div>
+        </div>
+    </section>
+
+    <!-- Поздравление -->
+    <section id="congrats" class="section">
+        <div class="content-container">
+            <div class="text-container">
+                <p class="congrats-text">
+                    Пусть твоя жизнь будет как химическая реакция — яркой, насыщенной и всегда со знаком «плюс»! 
+                    А счастья в ней пусть будет столько, сколько звёзд в ДНК Вселенной 🌿🧪
+                </p>
+                
+                <div class="photo-placeholder">
+                    <div class="photo-frame">
+                        <div class="chemical-formula">
+                            <span>C</span>
+                            <span class="subscript">8</span>
+                            <span>H</span>
+                            <span class="subscript">10</span>
+                            <span>N</span>
+                            <span class="subscript">4</span>
+                            <span>O</span>
+                            <span class="subscript">2</span>
+                        </div>
+                        <p class="formula-name">Кофеин - для продуктивной работы!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="animation-container">
+                <div class="periodic-table">
+                    <div class="element-box" style="background: #ff5252;">
+                        <div class="element-symbol">H</div>
+                        <div class="element-name">Водород</div>
+                        <div class="element-number">1</div>
+                    </div>
+                    <div class="element-box" style="background: #448aff;">
+                        <div class="element-symbol">O</div>
+                        <div class="element-name">Кислород</div>
+                        <div class="element-number">8</div>
+                    </div>
+                    <div class="element-box" style="background: #69f0ae;">
+                        <div class="element-symbol">C</div>
+                        <div class="element-name">Углерод</div>
+                        <div class="element-number">6</div>
+                    </div>
+                    <div class="element-box" style="background: #ffab40;">
+                        <div class="element-symbol">N</div>
+                        <div class="element-name">Азот</div>
+                        <div class="element-number">7</div>
+                    </div>
+                </div>
+                
+                <div class="reaction-animation">
+                    <div class="reaction-formula">
+                        2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O
+                    </div>
+                    <div class="reaction-name">Реакция горения водорода</div>
+                </div>
+            </div>
+        </div>
+        
+        <button id="next-btn" class="btn">Дальше</button>
+    </section>
+
+    <!-- Финальный экран -->
+    <section id="final" class="section">
+        <h2 class="final-title">Счастья, любви и научных открытий!</h2>
+        <p class="final-text">Пусть все твои мечты сбудутся!</p>
+        
+        <div class="cells-animation">
+            <div class="cell" style="top: 20%; left: 20%; animation-delay: 0s;"></div>
+            <div class="cell" style="top: 60%; left: 70%; animation-delay: 0.7s;"></div>
+            <div class="cell" style="top: 40%; left: 40%; animation-delay: 1.4s;"></div>
+        </div>
+        
+        <button id="restart-btn" class="btn">Начать сначала</button>
+        
+        <div class="secret-message">
+            <p>Ты нашла секретное сообщение! 🎉</p>
+            <p>Химики не умирают, они просто переходят в другое состояние вещества!</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
